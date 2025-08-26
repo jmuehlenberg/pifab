@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>PiFab – Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <h1>PiFab</h1>
+    <nav><a href="/control">Gerätesteuerung</a> • <a href="/settings">Einstellungen</a></nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h3>Letzte erkannte UID</h3>
+      <div id="lastUidBox" class="uid-box">{{ last_uid_val or '–' }}</div>
+      <small class="muted">Aktualisiert automatisch.</small>
+    </section>
+
+    <section class="card">
+      <h3>Aktuell eingeloggte Nutzer</h3>
+      <table id="activeTable">
+        <thead><tr><th>UID</th><th>Name</th><th>Start</th></tr></thead>
+        <tbody><tr><td colspan="3" class="muted">–</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+
+<script>
+(function(){
+  const box = document.getElementById('lastUidBox');
+  function pollUID(){
+    fetch('/api/last_uid?'+Date.now(),{cache:'no-store'})
+      .then(r=>r.json()).then(d=>{
+        const show = (d && d.uid) ? d.uid : '–';
+        if (box.textContent !== show){
+          box.textContent = show;
+          box.style.background='#d0ffd0';
+          setTimeout(()=>box.style.background='',500);
+        }
+      }).finally(()=>setTimeout(pollUID,1000));
+  }
+  function fmt(ts){ if(!ts) return '–'; const d=new Date(ts*1000); return d.toLocaleString(); }
+  function pollActive(){
+    fetch('/api/active_sessions?'+Date.now(),{cache:'no-store'})
+      .then(r=>r.json()).then(d=>{
+        const tb = document.querySelector('#activeTable tbody');
+        tb.innerHTML='';
+        const rows = (d && d.active) ? d.active : [];
+        if(!rows.length){ tb.innerHTML = '<tr><td colspan="3" class="muted">Niemand eingeloggt.</td></tr>'; return;}
+        rows.forEach(r=>{
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${r.uid}</td><td>${r.name||''}</td><td>${fmt(r.start)}</td>`;
+          tb.appendChild(tr);
+        });
+      }).finally(()=>setTimeout(pollActive,2000));
+  }
+  pollUID(); pollActive();
+})();
+</script>
+</body>
+</html>

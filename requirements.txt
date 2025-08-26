@@ -1,0 +1,4 @@
+Flask>=2.3
+httpx>=0.27
+adafruit-circuitpython-pn532>=2.4
+adafruit-blinka>=8.46

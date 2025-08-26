@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>PiFab – Gerätesteuerung</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+  <h1>Gerätesteuerung</h1>
+  <nav><a href="/">Home</a> • <a href="/settings">Einstellungen</a></nav>
+</header>
+
+<main class="container">
+  <section class="card">
+    <div class="flex between">
+      <h3>Verfügbare Geräte (gemäß aktiven Berechtigungen)</h3>
+      <small class="muted">Live-Refresh</small>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div class="muted" id="status"></div>
+  </section>
+</main>
+
+<script src="/static/control.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>PiFab – Einstellungen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+  <h1>Einstellungen</h1>
+  <nav><a href="/">Home</a> • <a href="/control">Gerätesteuerung</a></nav>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h3>users.json</h3>
+    <pre><code>{{ users | tojson(indent=2) }}</code></pre>
+  </section>
+
+  <section class="card">
+    <h3>devices.json</h3>
+    <pre><code>{{ devices | tojson(indent=2) }}</code></pre>
+  </section>
+</main>
+</body>
+</html>
